@@ -4,7 +4,7 @@ import numpy as np
 from pandasgui import show
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
-
+from sklearn.metrics import r2_score, mean_squared_error
 #Aquí se crean datos ficticios 
 
 n = 100 #Numero de datos
@@ -37,14 +37,28 @@ X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_
 regressor = LinearRegression()
 regressor.fit(X_train, y_train)
 
-#Hacer la predicción
-y_pred = regressor.predict(X_test)
-
 #calcular b0 y b1
 b1 = regressor.coef_[0]
 b0 = regressor.intercept_
+print(f"""
+      b1:{b1}
+      b0:{b0}
+        """)
 
-print(b0, b1)
+
+#Hacer la predicción
+y_pred = regressor.predict(X_test)
+
+#Calcular MSE, RMSE, R^2
+mse = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+r2 = r2_score(y_test, y_pred )
+
+print(f"""
+    mse:{mse}
+    rmse{rmse}
+    r2:{r2}
+        """)
 
 
 plt.figure(figsize=(10,6))
